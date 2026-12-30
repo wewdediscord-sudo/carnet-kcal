@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon carnet kcal</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#8a1c40">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carnet kcal">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="claude:search" content="Carnet de calories à remplir à la main : objectif du jour avec barre de progression, protéines, glucides et lipides, jours notés, et idées de recettes selon le contenu du frigo et les kcal restantes. Fond crème, un seul accent bordeaux, bordures fines.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fbf7ee;--card:#fffdf9;--ink:#2a1a20;--soft:#6b585f;--line:#d9cdc6;--c:#8a1c40;--tint:#f7e4e9;background:var(--bg)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,button,.num{font-family:Gabarito,system-ui,sans-serif}
+h1,h2,h3,p,ul,ol{margin:0}
+h2{font-size:20px;line-height:1.2;font-weight:600}
+h3{font-size:18px;line-height:1.25;font-weight:600}
+main{max-width:480px;margin:0 auto;padding:16px;display:grid;gap:24px}
+main>section{display:grid;gap:12px}
+.soft{color:var(--soft);font-size:14px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px}
+nav:empty{display:none}
+/* boutons : l'ombre disparaît à l'appui */
+button{font-size:16px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--ink);border-radius:12px;min-height:46px;padding:8px 16px;cursor:pointer;box-shadow:0 4px 0 var(--ink);touch-action:manipulation}
+button:active{transform:translateY(4px);box-shadow:none}
+button.main{background:var(--c);color:#fff;width:100%;margin-bottom:4px}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{border:0;border-radius:0;box-shadow:none;padding:6px 4px;min-height:44px;font-size:15px;line-height:1.15}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:active{transform:none;background:var(--tint)}
+.seg button[aria-pressed=true]{background:var(--c);color:#fff}
+.seg :focus-visible{outline-offset:-4px;outline-color:var(--ink)}
+nav .seg{max-width:448px;margin:0 auto}
+button.link{border:0;background:none;box-shadow:none;color:var(--c);padding:8px 0;font-size:15px;min-height:44px}
+button.link:active{transform:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
+/* objectif */
+.hero{background:var(--c);color:#fff;border-radius:20px;padding:20px;display:grid;gap:16px}
+.hero .num{font-size:52px;line-height:1;font-weight:700}
+.hero .num small{font-size:22px;font-weight:500}
+.bar{height:12px;border-radius:6px;background:#ffffff38;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:6px}
+.macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:14px}
+.macros b{display:block;font:600 17px Gabarito,system-ui,sans-serif}
+.macros .bar{height:5px;margin-top:6px}
+.week{display:flex;gap:6px}
+.week i{width:28px;height:28px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font:600 13px Figtree,sans-serif;color:var(--soft)}
+.week i.on{background:var(--tint);border-color:var(--c);color:var(--c)}
+/* champs */
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--soft);align-content:end}
+input,select{width:100%;height:46px;border:1px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font:500 16px Figtree,system-ui,sans-serif;padding:0 12px}
+select{appearance:none;-webkit-appearance:none;padding-right:32px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%232a1a20' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:500;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px}
+details[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.err{color:var(--c);font-weight:600}.err:empty{display:none}
+.meals{list-style:none;padding:0}
+.meals li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
+.meals span{overflow-wrap:anywhere}
+.meals button{border:0;background:none;box-shadow:none;width:44px;min-height:44px;padding:0;color:var(--soft)}
+/* frigo */
+.chips,.tags{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{box-shadow:none;min-height:40px;padding:4px 13px;border-radius:20px;border-color:var(--line);font:500 15px Figtree,system-ui,sans-serif}
+.chips button:active{transform:none;background:var(--tint)}
+.chips button[aria-pressed=true]{background:var(--tint);border-color:var(--c);color:var(--c);box-shadow:inset 0 0 0 1px var(--c);font-weight:600}
+.badge{justify-self:start;background:var(--tint);color:var(--c);font-weight:600;font-size:14px;border-radius:8px;padding:3px 10px}
+.tags span{border:1px dashed var(--soft);border-radius:14px;padding:2px 10px;font-size:14px}
+.steps{display:grid;gap:8px;padding-left:22px}
+.recipe{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(448px,calc(100% - 32px));background:var(--ink);color:#fff;border-radius:12px;padding:6px 16px;display:flex;justify-content:space-between;align-items:center;min-height:52px;z-index:3}
+#toast[hidden]{display:none}
+#toast button{color:#fff;text-decoration:underline}
+</style>
+</head>
+<body>
+<nav id="tabs" aria-label="Onglets"></nav>
+<main id="v"></main>
+<div id="toast" role="status" hidden></div>
+<script>
+const $=i=>document.getElementById(i);
+// S = ce qui est enregistré sur le téléphone, ui = ce qui est en cours de saisie
+let S={p:null,meals:[],fridge:[]};
+try{S={...S,...JSON.parse(localStorage.getItem('carnet'))}}catch(e){}
+const save=()=>{try{localStorage.setItem('carnet',JSON.stringify(S))}catch(e){}};
+let ui={tab:S.p?0:2,mode:'rapide',oil:0,want:null,open:null,d:{},p:null};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=v=>parseFloat(String(v??'').replace(',','.'))||0;
+
+// pour 100 g, valeurs approximatives : kcal, protéines, glucides, lipides
+const F={'Poulet cuit':[165,31,0,3.6],'Tofu':[120,13,2,7],'Lentilles cuites':[115,9,17,.5],'Bœuf haché cuit':[250,26,0,16],'Œuf':[145,12.5,1,10],'Riz cuit':[130,2.7,28,.3],'Pâtes cuites':[150,5.5,30,.9],'Udon cuites':[130,3.5,27,.5],'Pomme de terre':[80,2,17,.1],'Pain':[270,9,55,1.5],'Pain plat':[300,9,55,5],'Fromage':[380,26,1,30],'Yaourt nature':[60,4,5,3],'Poivron':[30,1,5,.3],'Courgette':[18,1.2,2,.3],'Carotte':[40,.8,8,.2],'Oignon':[40,1.1,8,.1],'Champignon':[25,3,2,.3],'Banane':[90,1.1,21,.3],'Pomme':[55,.3,13,.2],'Chocolat':[540,6,55,32]};
+// n nom, k kcal, m [protéines, glucides, lipides], ing pour le frigo, q quantités, et étapes
+const R=[
+{"n":"Wok udon poulet poivron","k":520,"m":[39,58,13],"min":20,"ing":["udon","poulet","poivron","oignon","sauce soja","huile"],"q":["180 g d’udon cuites","130 g de blanc de poulet cru","1/2 poivron","1/2 oignon","1 c. à soupe de sauce soja","1 c. à soupe d’huile"],"et":["Coupe le poulet en lamelles fines, le poivron et l’oignon en bandes.","Fais chauffer le wok à feu vif jusqu’à ce qu’il fume légèrement, puis verse l’huile.","Saisis le poulet 4 à 5 min, jusqu’à ce qu’il ne soit plus rosé à cœur. Réserve-le.","Fais sauter l’oignon et le poivron 3 min : ils doivent rester croquants.","Ajoute les udon avec 2 c. à soupe d’eau et détache-les 2 min.","Remets le poulet, verse la sauce soja, mélange 1 min et sers."]},
+{"n":"Riz sauté aux œufs","k":570,"m":[21,69,22],"min":15,"ing":["riz","œufs","carotte","oignon","sauce soja","huile"],"q":["200 g de riz cuit et refroidi","2 œufs","1 carotte","1/2 oignon","1 c. à soupe de sauce soja","1 c. à soupe d’huile"],"et":["Coupe la carotte et l’oignon en tout petits dés.","Chauffe l’huile à feu vif et fais revenir les légumes 4 min.","Ajoute le riz froid, écrase les paquets et laisse-le dorer 3 min sans trop remuer.","Pousse le riz sur le côté, casse les œufs et brouille-les.","Mélange le tout, ajoute la sauce soja et sers."]},
+{"n":"Pain plat poulet yaourt","k":480,"m":[33,58,12],"min":30,"ing":["farine","yaourt","poulet","oignon","huile"],"q":["70 g de farine","60 g de yaourt nature","100 g de blanc de poulet cru","1/2 oignon","2 c. à café d’huile","Sel, épices au choix"],"et":["Mélange farine, yaourt et une pincée de sel. Pétris 3 min.","Laisse reposer la pâte 10 min, puis étale-la finement.","Coupe le poulet en petits morceaux, assaisonne et cuis-le à cœur avec l’oignon et l’huile.","Cuis le pain dans une poêle très chaude et sèche, 2 min par face.","Garnis, ajoute un peu de yaourt si tu en as, et replie."]},
+{"n":"Omelette champignons fromage","k":430,"m":[33,5,30],"min":15,"ing":["œufs","champignon","fromage","huile"],"q":["3 œufs","150 g de champignons","30 g de fromage","1 c. à café d’huile","Sel, poivre"],"et":["Émince les champignons.","Fais-les dorer à feu vif dans l’huile 5 min, jusqu’à ce que l’eau soit partie.","Bats les œufs avec sel et poivre.","Baisse à feu moyen, verse les œufs et ramène les bords vers le centre.","Quand le dessus est presque pris, ajoute le fromage, plie et laisse 1 min."]},
+{"n":"Pâtes courgette fromage","k":580,"m":[22,72,21],"min":20,"ing":["pâtes","courgette","fromage","oignon","huile"],"q":["90 g de pâtes crues","1 courgette","1/2 oignon","30 g de fromage râpé","1 c. à soupe d’huile"],"et":["Porte une casserole d’eau salée à ébullition et lance les pâtes.","Coupe la courgette en demi-rondelles et émince l’oignon.","Fais-les revenir dans l’huile 8 min, jusqu’à ce que la courgette dore.","Garde un verre d’eau de cuisson, puis égoutte les pâtes.","Mélange pâtes, légumes, fromage et un peu d’eau de cuisson pour lier."]},
+{"n":"Poêlée bœuf pommes de terre","k":590,"m":[30,49,29],"min":35,"ing":["pomme de terre","bœuf","oignon","huile"],"q":["250 g de pommes de terre","125 g de bœuf haché","1 petit oignon","1 c. à soupe d’huile","Sel, poivre, paprika"],"et":["Coupe les pommes de terre en dés de 1 cm et sèche-les bien.","Fais-les rissoler dans l’huile à feu moyen 20 min, en remuant de temps en temps.","Ajoute l’oignon émincé et laisse 5 min.","Pousse sur le côté et cuis le bœuf à cœur, en l’émiettant.","Mélange, assaisonne et sers."]},
+{"n":"Wok tofu udon","k":560,"m":[28,61,22],"min":25,"ing":["udon","tofu","poivron","oignon","sauce soja","huile"],"q":["180 g d’udon cuites","150 g de tofu ferme","1/2 poivron","1/2 oignon","1 c. à soupe de sauce soja","1 c. à soupe d’huile"],"et":["Éponge le tofu dans un torchon et coupe-le en dés.","Chauffe l’huile à feu vif et dore le tofu 6 min sur toutes les faces. Réserve.","Fais sauter l’oignon et le poivron 3 min.","Ajoute les udon avec 2 c. à soupe d’eau et détache-les.","Remets le tofu, verse la sauce soja et mélange 1 min."]},
+{"n":"Lentilles carotte riz","k":480,"m":[18,72,11],"min":20,"ing":["lentilles","riz","carotte","oignon","huile"],"q":["150 g de lentilles cuites (en boîte ou déjà cuites)","120 g de riz cuit","1 carotte","1 petit oignon","1 c. à soupe d’huile","Cumin ou curry"],"et":["Coupe la carotte en petits dés et émince l’oignon.","Fais-les revenir dans l’huile 8 min à feu moyen.","Ajoute les épices et remue 30 secondes.","Ajoute les lentilles déjà cuites avec un fond d’eau et chauffe 5 min. Si tu pars de lentilles sèches, fais-les cuire à part 20 à 30 min avant.","Réchauffe le riz et sers les lentilles dessus."]},
+{"n":"Yaourt banane chocolat","k":250,"m":[8,37,9],"min":5,"ing":["yaourt","banane","chocolat"],"q":["150 g de yaourt nature","1 banane","2 carrés de chocolat"],"et":["Coupe la banane en rondelles sur le yaourt.","Hache le chocolat et parsème-le dessus."]},
+{"n":"Pomme poêlée au yaourt","k":200,"m":[7,34,5],"min":10,"ing":["pomme","yaourt"],"q":["1 grosse pomme","150 g de yaourt nature","Cannelle"],"et":["Coupe la pomme en dés.","Cuis-la 6 min à la poêle avec 2 c. à soupe d’eau et la cannelle.","Verse sur le yaourt."]},
+{"n":"Soupe carotte pomme de terre","k":290,"m":[5,42,11],"min":30,"ing":["carotte","pomme de terre","oignon","huile"],"q":["2 carottes","150 g de pommes de terre","1/2 oignon","1 c. à soupe d’huile","Sel, cumin"],"et":["Coupe les légumes en morceaux.","Fais revenir l’oignon dans l’huile 3 min.","Ajoute le reste, couvre d’eau et cuis 20 min.","Mixe et assaisonne."]},
+{"n":"Œufs brouillés sur pain","k":330,"m":[18,29,16],"min":8,"ing":["œufs","pain","huile"],"q":["2 œufs","50 g de pain","1 c. à café d’huile","Sel, poivre"],"et":["Bats les œufs avec sel et poivre.","Cuis-les à feu doux en remuant sans arrêt.","Retire-les encore crémeux et pose-les sur le pain grillé."]},
+{"n":"Salade de lentilles","k":360,"m":[19,42,11],"min":10,"ing":["lentilles","carotte","oignon","huile"],"q":["200 g de lentilles cuites","1 carotte","1/4 d’oignon","1 c. à soupe d’huile","Vinaigre, moutarde"],"et":["Râpe la carotte et hache l’oignon.","Mélange huile, vinaigre et moutarde.","Mélange le tout avec les lentilles."]},
+{"n":"Pain plat fromage oignon","k":430,"m":[19,58,13],"min":30,"ing":["farine","yaourt","fromage","oignon"],"q":["70 g de farine","60 g de yaourt nature","35 g de fromage","1/2 oignon"],"et":["Pétris farine, yaourt et sel 3 min, puis laisse reposer 10 min.","Fais fondre l’oignon à la poêle avec un fond d’eau.","Étale la pâte, garnis une moitié et replie en soudant les bords.","Cuis 3 min par face à feu moyen."]},
+{"n":"Pancakes à la banane","k":430,"m":[19,53,16],"min":20,"ing":["banane","œufs","farine","huile"],"q":["1 banane","2 œufs","40 g de farine","1 c. à café d’huile"],"et":["Écrase la banane, ajoute œufs et farine.","Huile la poêle et chauffe à feu moyen.","Verse des petits tas, retourne quand des bulles apparaissent."]},
+{"n":"Bouillon udon poulet","k":380,"m":[33,53,3],"min":20,"ing":["udon","poulet","champignon","oignon"],"q":["180 g d’udon cuites","100 g de blanc de poulet cru","100 g de champignons","1/4 d’oignon","50 cl de bouillon"],"et":["Porte le bouillon à ébullition avec l’oignon.","Ajoute le poulet en fines lamelles et les champignons, 8 min.","Vérifie que le poulet est cuit à cœur.","Ajoute les udon 2 min et sers."]},
+{"n":"Poêlée patates et œufs","k":470,"m":[19,48,21],"min":30,"ing":["pomme de terre","œufs","oignon","huile"],"q":["250 g de pommes de terre","2 œufs","1/2 oignon","1 c. à soupe d’huile"],"et":["Coupe les pommes de terre en petits dés.","Rissole-les 18 min dans l’huile.","Ajoute l’oignon 5 min.","Casse les œufs dessus, couvre et cuis 4 min."]},
+{"n":"Poulet courgette riz","k":440,"m":[36,40,13],"min":25,"ing":["poulet","courgette","riz","huile"],"q":["130 g de blanc de poulet cru","130 g de riz cuit","1 courgette","1 c. à soupe d’huile"],"et":["Coupe poulet et courgette en dés.","Saisis le poulet dans l’huile 6 min, cuit à cœur.","Ajoute la courgette 7 min.","Sers avec le riz réchauffé."]},
+{"n":"Pâtes bœuf champignons","k":710,"m":[35,77,27],"min":25,"ing":["pâtes","bœuf","champignon","oignon","huile"],"q":["100 g de pâtes crues","100 g de bœuf haché","100 g de champignons","1/2 oignon","1 c. à soupe d’huile"],"et":["Lance les pâtes dans l’eau bouillante salée.","Dore oignon et champignons dans l’huile 6 min.","Ajoute le bœuf et cuis à cœur.","Mélange avec les pâtes et un peu d’eau de cuisson."]},
+{"n":"Riz gratiné au poulet","k":680,"m":[51,60,24],"min":35,"ing":["riz","poulet","fromage","courgette","huile"],"q":["200 g de riz cuit","150 g de blanc de poulet cru","35 g de fromage","1 courgette","1 c. à soupe d’huile"],"et":["Chauffe le four à 200 °C.","Saisis poulet et courgette en dés dans l’huile 8 min.","Mélange avec le riz dans un plat et couvre de fromage.","Enfourne 12 min, en vérifiant que le poulet est cuit à cœur."]}
+];
+
+const X={
+'Wok udon poulet poivron':[10,10,'Ne surcharge pas la poêle : le poulet doit dorer, pas bouillir. Cuis-le en 2 fois si besoin.'],
+'Riz sauté aux œufs':[5,10,'Le riz doit être froid, idéalement de la veille, sinon il colle.'],
+'Pain plat poulet yaourt':[15,25,'Le yaourt remplace la levure : la pâte doit être souple, pas collante. Ajoute un peu de farine si elle colle.'],
+'Omelette champignons fromage':[5,10,'Baisse le feu avant de verser les œufs pour une omelette moelleuse.'],
+'Pâtes courgette fromage':[5,15,'Garde un verre d’eau de cuisson : elle lie la sauce sans crème.'],
+'Poêlée bœuf pommes de terre':[10,30,'Ne remue pas les pommes de terre au début : elles doivent dorer avant d’être retournées.'],
+'Wok tofu udon':[10,15,'Éponge bien le tofu : sec, il dore au lieu de bouillir.'],
+'Lentilles carotte riz':[10,10,'Avec des lentilles sèches, compte 20 à 30 min de cuisson à part avant de commencer.'],
+'Yaourt banane chocolat':[5,0,'Coupe la banane juste avant de manger pour qu’elle reste ferme.'],
+'Pomme poêlée au yaourt':[5,6,'Cuis la pomme à couvert : elle reste moelleuse au lieu de sécher.'],
+'Soupe carotte pomme de terre':[10,20,'Mixe hors du feu pour éviter les projections.'],
+'Œufs brouillés sur pain':[2,5,'Retire-les du feu un peu avant qu’ils soient secs : ils continuent de cuire.'],
+'Salade de lentilles':[10,0,'Assaisonne les lentilles tièdes : elles absorbent mieux la vinaigrette.'],
+'Pain plat fromage oignon':[15,10,'Bien souder les bords pour que le fromage ne sorte pas à la cuisson.'],
+'Pancakes à la banane':[5,10,'Ne mélange pas trop : quelques grumeaux suffisent. Cuis à feu moyen, pas fort.'],
+'Bouillon udon poulet':[5,15,'Coupe le poulet en fines lamelles : il cuit vite dans le bouillon.'],
+'Poêlée patates et œufs':[5,25,'Couvre à la fin : les œufs cuisent sans sécher.'],
+'Poulet courgette riz':[5,15,'Ajoute la courgette en dernier : elle reste ferme.'],
+'Pâtes bœuf champignons':[5,15,'Fais dorer le bœuf sans le remuer tout de suite, il prend mieux la couleur.'],
+'Riz gratiné au poulet':[10,20,'Sors du four quand le fromage est doré, pas avant.']};
+const day=t=>new Date(t).toDateString();
+const today=()=>S.meals.filter(m=>day(m.t)==day(Date.now()));
+const eaten=()=>today().reduce((s,m)=>s+m.k,0);
+function goalOf(p){const b=10*p.w+6.25*p.h-5*p.a+(p.s=='F'?-161:5);return Math.max(p.s=='F'?1200:1500,Math.round(b*p.act+({perte:-400,maintien:0,prise:250})[p.g]))}
+// repères : 1,6 g de protéines par kg, 30 % de lipides, le reste en glucides
+function macrosOf(p){const k=goalOf(p),pr=Math.round(1.6*Math.min(p.w,25*(p.h/100)**2)),l=Math.round(k*.3/9);return [pr,Math.max(0,Math.round((k-pr*4-l*9)/4)),l]}
+function streak(){const d=new Set(S.meals.map(m=>day(m.t)));let n=0,j=-7;for(let i=0;i<400;i++){const x=new Date();x.setDate(x.getDate()-i);if(d.has(day(x)))n++;else if(i){if(i-j<7)break;j=i}}return n}
+const seg=(items,cur,fn,label)=>`<div class="seg" role="group" aria-label="${label}">${items.map(([v,n])=>`<button aria-pressed="${v==cur}" onclick="${fn}('${v}')">${n}</button>`).join('')}</div>`;
+const NAMES=['Protéines','Glucides','Lipides'];
+
+let timer,undoFn;
+function toast(t,undo){clearTimeout(timer);undoFn=undo;$('toast').innerHTML=`<span>${esc(t)}</span><button class="link" onclick="undoFn();$('toast').hidden=true;draw()">Annuler</button>`;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,5000)}
+function show(t){$('toast').hidden=true;ui.tab=+t;draw();scrollTo(0,0)}
+function draw(){
+  $('tabs').innerHTML=S.p?seg([[0,'Mes kcal'],[1,'Mon frigo'],[2,'Profil']],ui.tab,'show','Onglets'):'';
+  $('v').innerHTML=[kcal,frigo,profil][ui.tab]();
+  if(ui.tab==0)preview();if(ui.tab==2)summary();
+}
+
+/* --- Mes kcal --- */
+function addSection(){
+  const d=ui.d,f=(id,l)=>`<label>${l}<input id="${id}" inputmode="decimal" value="${esc(d[id])}" oninput="put(this)"></label>`;
+  return `<section><h2>Ajouter</h2><div class="card">
+${seg([['rapide','Rapide'],['libre','Saisie libre']],ui.mode,'setMode','Type de saisie')}
+${ui.mode=='rapide'?`<div class="grid"><label>Aliment<select id="f" onchange="put(this)"><option value="">Choisir</option>${Object.keys(F).filter(x=>!(S.p.veg&&/Poulet|Bœuf/.test(x))).map(x=>`<option ${d.f==x?'selected':''}>${x}</option>`).join('')}</select></label>${f('g','Grammes')}</div>`
+:`<div class="grid"><label>Nom<input id="n" value="${esc(d.n)}" oninput="put(this)"></label>${f('k','kcal')}</div>`}
+<details ${ui.more?'open':''} ontoggle="ui.more=this.open"><summary><span>Huile de cuisson : <b id="ol"></b></span></summary>
+${seg([[0,'Aucune'],[1,'1 c. à s.'],[2,'2 c. à s.'],['?','Sais pas']],ui.oil,'setOil','Huile en cuillères à soupe')}</details>
+${ui.mode=='libre'?`<details ${ui.mac?'open':''} ontoggle="ui.mac=this.open"><summary>Protéines, glucides, lipides (facultatif)</summary><div class="g3">${f('mp','Prot. (g)')}${f('mg','Gluc. (g)')}${f('ml','Lip. (g)')}</div></details>`:''}
+<div class="err" id="err" role="alert"></div>
+<button class="main" id="go" onclick="add()"></button></div></section>`;
+}
+function kcal(){
+  const g=goalOf(S.p),e=eaten(),left=g-e,mt=macrosOf(S.p),T=today(),old=T.filter(m=>!m.m).length,d=ui.d,n=streak();
+  const sum=[0,1,2].map(i=>Math.round(T.reduce((s,m)=>s+(m.m?m.m[i]:0),0)));
+  const noted=new Set(S.meals.map(m=>day(m.t)));
+  const week=[6,5,4,3,2,1,0].map(i=>{const x=new Date();x.setDate(x.getDate()-i);return `<i class="${noted.has(day(x))?'on':''}">${'DLMMJVS'[x.getDay()]}</i>`}).join('');
+  const f=(id,l)=>`<label>${l}<input id="${id}" inputmode="decimal" value="${esc(d[id])}" oninput="put(this)"></label>`;
+  return `<section class="hero"><div><h1 style="font-size:18px;font-weight:500">${left>=0?'Il te reste':'Au-dessus de ton objectif'}</h1><div class="num">${Math.abs(left)} <small>kcal</small></div></div>
+<div><div class="bar" role="progressbar" aria-label="Kcal mangées" aria-valuemin="0" aria-valuemax="${g}" aria-valuenow="${Math.min(e,g)}"><i style="width:${Math.min(100,e/g*100)}%"></i></div><div style="margin-top:6px;font-size:14px">${e} mangées sur ${g}</div></div>
+<div class="macros">${NAMES.map((x,i)=>`<div>${x}<b>${sum[i]} / ${mt[i]} g</b><div class="bar"><i style="width:${Math.min(100,sum[i]/(mt[i]||1)*100)}%"></i></div></div>`).join('')}</div>
+${old?`<div style="font-size:14px">Sans détail pour ${old} ajout${old>1?'s':''} du jour.</div>`:''}</section>
+<section class="head"><div class="week" role="img" aria-label="Jours notés sur les 7 derniers">${week}</div><b class="soft">${n} jour${n>1?'s':''} noté${n>1?'s':''}</b></section>
+${ui.photo?photoCard():photoBtn()}${ui.photo?'':addSection()}
+<section><h2>Aujourd’hui</h2>${T.length?`<ul class="meals">${T.map(m=>`<li><span>${esc(m.n)}</span><b>${m.k} kcal</b><button onclick="del(${m.t})" aria-label="Supprimer ${esc(m.n)}">✕</button></li>`).join('')}</ul>`:'<p class="soft">Rien de noté. Ajoute ton premier repas juste au-dessus.</p>'}</section>`;
+}
+function put(x){ui.d[x.id]=x.value;preview()}
+function photoBtn(){return `<section><button class="main" onclick="$('ph').click()">Prendre en photo un plat</button><input type="file" id="ph" accept="image/*" capture="environment" hidden onchange="pickPhoto(this)"></section>`}
+function pickPhoto(i){const f=i.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{ui.photo=rd.result;ui.px={};draw()};rd.readAsDataURL(f)}
+function setX(k,v){ui.px={...ui.px,[k]:v};draw()}
+function photoCard(){
+  const x={oil:0,portion:1,sauce:0,pain:0,boisson:0,...ui.px};
+  const pick=(k,items)=>`<div class="seg" role="group" aria-label="${k}">${items.map(([v,n])=>`<button aria-pressed="${String(x[k])==String(v)}" onclick="setX('${k}','${v}')">${n}</button>`).join('')}</div>`;
+  return `<section><h2>Ton plat</h2><div class="card"><img src="${ui.photo}" alt="Photo du plat" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px">
+<label>Quel plat est-ce ?<input id="pn" list="dl" value="${esc(ui.d.pn||'')}" oninput="ui.d.pn=this.value" placeholder="Ex. wok udon poulet"></label>
+<datalist id="dl">${[...R.map(r=>r.n),...Object.keys(F)].map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+<label>kcal si tu les connais (facultatif)<input id="pk" inputmode="numeric" value="${esc(ui.d.pk||'')}" oninput="ui.d.pk=this.value"></label>
+<div>Portion</div>${pick('portion',[[0.8,'Petite'],[1,'Normale'],[1.3,'Grande']])}
+<div>Huile de cuisson</div>${pick('oil',[[0,'Aucune'],[1,'1 c. à s.'],[2,'2 c. à s.'],['?','Sais pas']])}
+<div>Sauce</div>${pick('sauce',[[0,'Aucune'],[1,'1 c. à s.'],[2,'2 c. à s.']])}
+<div>Pain</div>${pick('pain',[[0,'Non'],[1,'1 tranche'],[2,'2 tranches']])}
+<div>Boisson sucrée ou alcool</div>${pick('boisson',[[0,'Non'],[1,'1 verre'],[2,'2 verres']])}
+<div class="soft">Plat reconnu dans la liste : les kcal de la recette sont utilisées, l'huile est déjà comptée. Sinon, si tu ne sais pas, on compte 500 kcal en moyenne.</div>
+<div class="err" id="err" role="alert"></div>
+<button class="main" onclick="addPhoto()">Ajouter à ma journée</button>
+<button class="link" onclick="ui.photo=null;draw()">Annuler la photo</button></div></section>`;
+}
+function addPhoto(){
+  const x={oil:0,portion:1,sauce:0,pain:0,boisson:0,...ui.px},name=(ui.d.pn||'').trim();
+  if(!name){$('err').textContent='Indique le nom du plat.';return}
+  const r=R.find(r=>r.n==name),manual=num(ui.d.pk),portion=num(x.portion)||1;
+  let k;
+  if(r)k=r.k*portion+num(x.sauce)*70+num(x.pain)*80+num(x.boisson)*110;
+  else k=(manual>0?manual:500)*portion+(x.oil=='?'?1:num(x.oil))*90+num(x.sauce)*70+num(x.pain)*80+num(x.boisson)*110;
+  const undo=push({n:name,k:Math.round(k)});
+  ui.photo=null;ui.px=null;ui.d={};draw();toast(`${Math.round(k)} kcal ajoutées`,undo);
+}
+function setMode(m){ui.mode=m;draw()}
+function setOil(v){ui.oil=v;draw()}
+function entry(){
+  const d=ui.d,o=ui.oil=='?'?1:+ui.oil; // "sais pas" = 1 cuillère
+  let n,k,m=null;
+  if(ui.mode=='rapide'){const x=F[d.f],g=num(d.g);n=d.f;k=x?x[0]*g/100:0;m=x&&x.slice(1).map(v=>v*g/100)}
+  else{n=(d.n||'').trim();k=num(d.k);if(d.mp||d.mg||d.ml)m=[num(d.mp),num(d.mg),num(d.ml)]}
+  if(m)m=[m[0],m[1],m[2]+o*10].map(v=>Math.round(v*10)/10);
+  return n&&k>0?{n,k:Math.round(k+o*90),m}:null;
+}
+function preview(){
+  if(!$('go'))return;const e=entry();$('go').textContent=e?`Ajouter ${e.k} kcal à ma journée`:'Ajouter à ma journée';
+  $('ol').textContent={0:'aucune',1:'1 cuillère à soupe',2:'2 cuillères à soupe','?':'comptée comme 1 cuillère'}[ui.oil];
+  if(e)$('err').textContent='';
+}
+function push(e){const t=Date.now();S.meals.push({t,...e});save();return ()=>{S.meals=S.meals.filter(m=>m.t!=t);save()}}
+function add(){
+  const e=entry();
+  if(!e){$('err').textContent=ui.mode=='rapide'?'Choisis un aliment et indique les grammes.':'Indique un nom et les kcal.';return}
+  const undo=push(e);ui.d={};ui.oil=0;ui.more=ui.mac=false;draw();toast(`${e.k} kcal ajoutées`,undo);
+}
+function del(t){const m=S.meals.find(x=>x.t==t);S.meals=S.meals.filter(x=>x.t!=t);save();draw();toast('Repas supprimé',()=>{S.meals.push(m);S.meals.sort((a,b)=>a.t-b.t);save()})}
+
+/* --- Mon frigo --- */
+function frigo(){
+  const V=S.p.veg?R.filter(r=>!r.ing.some(x=>x=='poulet'||x=='bœuf')):R;
+  const all=[...new Set([...V.flatMap(r=>r.ing),...S.fridge])].sort((a,b)=>a.localeCompare(b,'fr'));
+  const n=all.filter(x=>S.fridge.includes(x)).length,left=goalOf(S.p)-eaten(),T=ui.want??Math.max(250,Math.min(800,left));
+  const list=V.map(r=>({r,miss:r.ing.filter(x=>!S.fridge.includes(x))})).filter(x=>x.r.k<=T+50).sort((a,b)=>a.miss.length-b.miss.length||Math.abs(a.r.k-T)-Math.abs(b.r.k-T)).slice(0,6);
+  return `<section><div class="head"><h2>Qu’est-ce que t’as ?</h2>${n?`<button class="link" onclick="clearFridge()">Tout effacer</button>`:''}</div>
+<div class="soft" aria-live="polite">${n} sélectionné${n>1?'s':''}</div>
+<form class="row" style="margin:0" onsubmit="addIng(event)"><input id="newi" aria-label="Ajouter un aliment" placeholder="Ajouter un aliment, ex. poireau" style="flex:1;min-width:0;height:44px;border:1px solid var(--ink);border-radius:10px;padding:0 12px;font:500 16px Figtree,sans-serif"><button type="submit" style="min-height:44px">Ajouter</button></form>
+<div class="chips">${all.map(x=>`<button aria-pressed="${S.fridge.includes(x)}" onclick="tog('${x}')">${x}</button>`).join('')}</div></section>
+<section class="card"><div class="grid" style="align-items:center"><div><h3>Kcal du repas</h3><div class="soft">${left>0?`Il te reste ${left} kcal aujourd’hui.`:'Objectif atteint. Si tu as faim, mange quand même.'}</div></div><input id="want" aria-label="Kcal du repas" inputmode="numeric" value="${T}" onchange="ui.want=num(this.value)||null;keep()"></div></section>
+<section><h2>Idées</h2>${list.length?'':'<p>Aucune recette aussi légère. Augmente un peu les kcal du repas.</p>'}${list.map(({r,miss})=>{const i=R.indexOf(r),o=ui.open==r.n;return `<article class="card"><h3>${r.n}</h3><div class="badge">~${r.k} kcal, ${r.min} min</div>
+${miss.length?`<div class="soft">Il te manque</div><div class="tags" style="margin-top:-6px">${miss.map(x=>`<span>${x}</span>`).join('')}</div>`:'<div class="soft">Tu as tout ce qu’il faut.</div>'}
+<button aria-expanded="${o}" onclick="openR(${i})">${o?'Fermer la recette':'Voir la recette'}</button>
+${o?`<div class="recipe"><h3>Pour 1 personne</h3><div class="soft">Préparation ${X[r.n][0]} min · cuisson ${X[r.n][1]} min</div><ul class="steps" style="gap:4px">${r.q.map(x=>`<li>${x}</li>`).join('')}</ul><div class="soft">Protéines ${r.m[0]} g, glucides ${r.m[1]} g, lipides ${r.m[2]} g</div><h3>Préparation</h3><ol class="steps">${r.et.map(x=>`<li>${x}</li>`).join('')}</ol><p><b>Astuce :</b> ${X[r.n][2]}</p><button class="main" onclick="eat(${i})">Ajouter ${r.k} kcal à ma journée</button></div>`:''}</article>`}).join('')}</section>`;
+}
+function canon(raw){const A={oeuf:'œufs',oeufs:'œufs','œuf':'œufs'};if(A[raw])return A[raw];const all=[...new Set([...R.flatMap(r=>r.ing),...S.fridge])];return all.find(x=>x===raw||x===raw.replace(/s$/,'')||x+'s'===raw)||raw}
+function addIng(e){e.preventDefault();const v=canon($('newi').value.trim().toLowerCase());if(!v)return;if(!S.fridge.includes(v))S.fridge.push(v);save();keep()}
+function keep(){const y=scrollY;draw();scrollTo(0,y)}
+function tog(x){S.fridge=S.fridge.includes(x)?S.fridge.filter(y=>y!=x):[...S.fridge,x];save();keep()}
+function clearFridge(){const b=S.fridge;S.fridge=[];save();keep();toast('Sélection effacée',()=>{S.fridge=b;save()})}
+function openR(i){ui.open=ui.open==R[i].n?null:R[i].n;keep()}
+function eat(i){const r=R[i],undo=push({n:r.n,k:r.k,m:r.m});ui.open=null;show(0);toast(`${r.k} kcal ajoutées`,undo)}
+
+/* --- Profil --- */
+const GOALS=[['perte','Perdre'],['maintien','Maintenir'],['prise','Prendre']];
+function profil(){
+  const p=ui.p=ui.p||{g:'perte',s:'H',act:1.375,a:'',w:'',h:'',veg:'',...S.p};
+  const f=(k,l)=>`<label>${l}<input id="p${k}" inputmode="decimal" value="${esc(p[k])}" oninput="ui.p.${k}=this.value;summary()"></label>`;
+  const s=(k,t,items)=>`<div style="display:grid;gap:6px"><h3>${t}</h3>${seg(items,p[k],`setP_${k}`,t)}</div>`;
+  return `<section class="hero" id="sum" aria-live="polite"></section>
+<section class="card" style="gap:20px">${s('g','Objectif',GOALS)}
+<div class="g3">${f('a','Âge')}${f('w','Poids (kg)')}${f('h','Taille (cm)')}</div>
+${s('s','Sexe',[['H','Homme'],['F','Femme']])}${s('act','Activité',[[1.2,'Plutôt assis'],[1.375,'Un peu actif'],[1.55,'Très actif']])}${s('veg','Alimentation',[['','De tout'],['1','Végétarien']])}
+<div class="err" id="err" role="alert"></div><button class="main" onclick="ok()">${S.p?'Enregistrer':'Terminer'}</button></section>`;
+}
+for(const k of ['g','s','act','veg'])window['setP_'+k]=v=>{ui.p[k]=v;keep()};
+const clean=()=>({...ui.p,act:+ui.p.act,a:num(ui.p.a),w:num(ui.p.w),h:num(ui.p.h)});
+function problem(p){
+  if(!(p.a>=18&&p.w>30&&p.h>100))return 'Vérifie l’âge (18 ans minimum), le poids et la taille.';
+  if(p.g=='perte'&&p.w/(p.h/100)**2<18.5)return 'Perte de poids non proposée pour ce poids et cette taille. Parles-en à un médecin.';
+}
+function summary(){
+  const p=clean(),bad=problem(p),t={perte:'Perdre du poids',maintien:'Garder ton poids',prise:'Prendre du poids'}[p.g];
+  $('sum').innerHTML=`<div><h1 style="font-size:18px;font-weight:500">${t}</h1>${bad?'<p style="margin-top:6px">Remplis tes infos pour voir ton objectif du jour.</p>':`<div class="num">${goalOf(p)} <small>kcal par jour</small></div>`}</div>${bad?'':`<div class="macros">${NAMES.map((x,i)=>`<div>${x}<b>${macrosOf(p)[i]} g</b></div>`).join('')}</div>`}`;
+}
+function ok(){const p=clean(),bad=problem(p);if(bad){$('err').textContent=bad;return}S.p=p;ui.p=null;save();show(0)}
+
+// garde la saisie en cours quand la page est mise à jour
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({...ui,photo:null}));
+const start=d=>{if(d&&d.d)ui={...ui,...d};if(!S.p)ui.tab=2;draw()};
+hot?.ready?hot.ready(start):start(hot?.data);
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
