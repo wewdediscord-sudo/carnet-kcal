@@ -8,9 +8,7 @@
 <meta name="theme-color" content="#8a1c40">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Carnet kcal">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon-180.png">
-
 <meta name="claude:search" content="Carnet de calories à remplir à la main : objectif du jour avec barre de progression, protéines, glucides et lipides, jours notés, et idées de recettes selon le contenu du frigo et les kcal restantes. Fond crème, un seul accent bordeaux, bordures fines.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@500;600;700&display=swap">
 <style>
@@ -108,7 +106,7 @@ const R=[
 {"n":"Pâtes courgette fromage","k":580,"m":[22,72,21],"min":20,"ing":["pâtes","courgette","fromage","oignon","huile"],"q":["90 g de pâtes crues","1 courgette","1/2 oignon","30 g de fromage râpé","1 c. à soupe d’huile"],"et":["Porte une casserole d’eau salée à ébullition et lance les pâtes.","Coupe la courgette en demi-rondelles et émince l’oignon.","Fais-les revenir dans l’huile 8 min, jusqu’à ce que la courgette dore.","Garde un verre d’eau de cuisson, puis égoutte les pâtes.","Mélange pâtes, légumes, fromage et un peu d’eau de cuisson pour lier."]},
 {"n":"Poêlée bœuf pommes de terre","k":590,"m":[30,49,29],"min":35,"ing":["pomme de terre","bœuf","oignon","huile"],"q":["250 g de pommes de terre","125 g de bœuf haché","1 petit oignon","1 c. à soupe d’huile","Sel, poivre, paprika"],"et":["Coupe les pommes de terre en dés de 1 cm et sèche-les bien.","Fais-les rissoler dans l’huile à feu moyen 20 min, en remuant de temps en temps.","Ajoute l’oignon émincé et laisse 5 min.","Pousse sur le côté et cuis le bœuf à cœur, en l’émiettant.","Mélange, assaisonne et sers."]},
 {"n":"Wok tofu udon","k":560,"m":[28,61,22],"min":25,"ing":["udon","tofu","poivron","oignon","sauce soja","huile"],"q":["180 g d’udon cuites","150 g de tofu ferme","1/2 poivron","1/2 oignon","1 c. à soupe de sauce soja","1 c. à soupe d’huile"],"et":["Éponge le tofu dans un torchon et coupe-le en dés.","Chauffe l’huile à feu vif et dore le tofu 6 min sur toutes les faces. Réserve.","Fais sauter l’oignon et le poivron 3 min.","Ajoute les udon avec 2 c. à soupe d’eau et détache-les.","Remets le tofu, verse la sauce soja et mélange 1 min."]},
-{"n":"Lentilles carotte riz","k":480,"m":[18,72,11],"min":20,"ing":["lentilles","riz","carotte","oignon","huile"],"q":["150 g de lentilles cuites","120 g de riz cuit","1 carotte","1 petit oignon","1 c. à soupe d’huile","Cumin ou curry"],"et":["Coupe la carotte en petits dés et émince l’oignon.","Fais-les revenir dans l’huile 8 min à feu moyen.","Ajoute les épices et remue 30 secondes.","Ajoute les lentilles avec un fond d’eau et laisse mijoter 5 min.","Réchauffe le riz et sers les lentilles dessus."]},
+{"n":"Lentilles carotte riz","k":480,"m":[18,72,11],"min":20,"ing":["lentilles","riz","carotte","oignon","huile"],"q":["150 g de lentilles cuites (en boîte ou déjà cuites)","120 g de riz cuit","1 carotte","1 petit oignon","1 c. à soupe d’huile","Cumin ou curry"],"et":["Coupe la carotte en petits dés et émince l’oignon.","Fais-les revenir dans l’huile 8 min à feu moyen.","Ajoute les épices et remue 30 secondes.","Ajoute les lentilles déjà cuites avec un fond d’eau et chauffe 5 min. Si tu pars de lentilles sèches, fais-les cuire à part 20 à 30 min avant.","Réchauffe le riz et sers les lentilles dessus."]},
 {"n":"Yaourt banane chocolat","k":250,"m":[8,37,9],"min":5,"ing":["yaourt","banane","chocolat"],"q":["150 g de yaourt nature","1 banane","2 carrés de chocolat"],"et":["Coupe la banane en rondelles sur le yaourt.","Hache le chocolat et parsème-le dessus."]},
 {"n":"Pomme poêlée au yaourt","k":200,"m":[7,34,5],"min":10,"ing":["pomme","yaourt"],"q":["1 grosse pomme","150 g de yaourt nature","Cannelle"],"et":["Coupe la pomme en dés.","Cuis-la 6 min à la poêle avec 2 c. à soupe d’eau et la cannelle.","Verse sur le yaourt."]},
 {"n":"Soupe carotte pomme de terre","k":290,"m":[5,42,11],"min":30,"ing":["carotte","pomme de terre","oignon","huile"],"q":["2 carottes","150 g de pommes de terre","1/2 oignon","1 c. à soupe d’huile","Sel, cumin"],"et":["Coupe les légumes en morceaux.","Fais revenir l’oignon dans l’huile 3 min.","Ajoute le reste, couvre d’eau et cuis 20 min.","Mixe et assaisonne."]},
@@ -123,6 +121,27 @@ const R=[
 {"n":"Riz gratiné au poulet","k":680,"m":[51,60,24],"min":35,"ing":["riz","poulet","fromage","courgette","huile"],"q":["200 g de riz cuit","150 g de blanc de poulet cru","35 g de fromage","1 courgette","1 c. à soupe d’huile"],"et":["Chauffe le four à 200 °C.","Saisis poulet et courgette en dés dans l’huile 8 min.","Mélange avec le riz dans un plat et couvre de fromage.","Enfourne 12 min, en vérifiant que le poulet est cuit à cœur."]}
 ];
 
+const X={
+'Wok udon poulet poivron':[10,10,'Ne surcharge pas la poêle : le poulet doit dorer, pas bouillir. Cuis-le en 2 fois si besoin.'],
+'Riz sauté aux œufs':[5,10,'Le riz doit être froid, idéalement de la veille, sinon il colle.'],
+'Pain plat poulet yaourt':[15,25,'Le yaourt remplace la levure : la pâte doit être souple, pas collante. Ajoute un peu de farine si elle colle.'],
+'Omelette champignons fromage':[5,10,'Baisse le feu avant de verser les œufs pour une omelette moelleuse.'],
+'Pâtes courgette fromage':[5,15,'Garde un verre d’eau de cuisson : elle lie la sauce sans crème.'],
+'Poêlée bœuf pommes de terre':[10,30,'Ne remue pas les pommes de terre au début : elles doivent dorer avant d’être retournées.'],
+'Wok tofu udon':[10,15,'Éponge bien le tofu : sec, il dore au lieu de bouillir.'],
+'Lentilles carotte riz':[10,10,'Avec des lentilles sèches, compte 20 à 30 min de cuisson à part avant de commencer.'],
+'Yaourt banane chocolat':[5,0,'Coupe la banane juste avant de manger pour qu’elle reste ferme.'],
+'Pomme poêlée au yaourt':[5,6,'Cuis la pomme à couvert : elle reste moelleuse au lieu de sécher.'],
+'Soupe carotte pomme de terre':[10,20,'Mixe hors du feu pour éviter les projections.'],
+'Œufs brouillés sur pain':[2,5,'Retire-les du feu un peu avant qu’ils soient secs : ils continuent de cuire.'],
+'Salade de lentilles':[10,0,'Assaisonne les lentilles tièdes : elles absorbent mieux la vinaigrette.'],
+'Pain plat fromage oignon':[15,10,'Bien souder les bords pour que le fromage ne sorte pas à la cuisson.'],
+'Pancakes à la banane':[5,10,'Ne mélange pas trop : quelques grumeaux suffisent. Cuis à feu moyen, pas fort.'],
+'Bouillon udon poulet':[5,15,'Coupe le poulet en fines lamelles : il cuit vite dans le bouillon.'],
+'Poêlée patates et œufs':[5,25,'Couvre à la fin : les œufs cuisent sans sécher.'],
+'Poulet courgette riz':[5,15,'Ajoute la courgette en dernier : elle reste ferme.'],
+'Pâtes bœuf champignons':[5,15,'Fais dorer le bœuf sans le remuer tout de suite, il prend mieux la couleur.'],
+'Riz gratiné au poulet':[10,20,'Sors du four quand le fromage est doré, pas avant.']};
 const day=t=>new Date(t).toDateString();
 const today=()=>S.meals.filter(m=>day(m.t)==day(Date.now()));
 const eaten=()=>today().reduce((s,m)=>s+m.k,0);
@@ -226,18 +245,21 @@ function del(t){const m=S.meals.find(x=>x.t==t);S.meals=S.meals.filter(x=>x.t!=t
 /* --- Mon frigo --- */
 function frigo(){
   const V=S.p.veg?R.filter(r=>!r.ing.some(x=>x=='poulet'||x=='bœuf')):R;
-  const all=[...new Set(V.flatMap(r=>r.ing))].sort((a,b)=>a.localeCompare(b,'fr'));
+  const all=[...new Set([...V.flatMap(r=>r.ing),...S.fridge])].sort((a,b)=>a.localeCompare(b,'fr'));
   const n=all.filter(x=>S.fridge.includes(x)).length,left=goalOf(S.p)-eaten(),T=ui.want??Math.max(250,Math.min(800,left));
   const list=V.map(r=>({r,miss:r.ing.filter(x=>!S.fridge.includes(x))})).filter(x=>x.r.k<=T+50).sort((a,b)=>a.miss.length-b.miss.length||Math.abs(a.r.k-T)-Math.abs(b.r.k-T)).slice(0,6);
   return `<section><div class="head"><h2>Qu’est-ce que t’as ?</h2>${n?`<button class="link" onclick="clearFridge()">Tout effacer</button>`:''}</div>
 <div class="soft" aria-live="polite">${n} sélectionné${n>1?'s':''}</div>
+<form class="row" style="margin:0" onsubmit="addIng(event)"><input id="newi" aria-label="Ajouter un aliment" placeholder="Ajouter un aliment, ex. poireau" style="flex:1;min-width:0;height:44px;border:1px solid var(--ink);border-radius:10px;padding:0 12px;font:500 16px Figtree,sans-serif"><button type="submit" style="min-height:44px">Ajouter</button></form>
 <div class="chips">${all.map(x=>`<button aria-pressed="${S.fridge.includes(x)}" onclick="tog('${x}')">${x}</button>`).join('')}</div></section>
 <section class="card"><div class="grid" style="align-items:center"><div><h3>Kcal du repas</h3><div class="soft">${left>0?`Il te reste ${left} kcal aujourd’hui.`:'Objectif atteint. Si tu as faim, mange quand même.'}</div></div><input id="want" aria-label="Kcal du repas" inputmode="numeric" value="${T}" onchange="ui.want=num(this.value)||null;keep()"></div></section>
 <section><h2>Idées</h2>${list.length?'':'<p>Aucune recette aussi légère. Augmente un peu les kcal du repas.</p>'}${list.map(({r,miss})=>{const i=R.indexOf(r),o=ui.open==r.n;return `<article class="card"><h3>${r.n}</h3><div class="badge">~${r.k} kcal, ${r.min} min</div>
 ${miss.length?`<div class="soft">Il te manque</div><div class="tags" style="margin-top:-6px">${miss.map(x=>`<span>${x}</span>`).join('')}</div>`:'<div class="soft">Tu as tout ce qu’il faut.</div>'}
 <button aria-expanded="${o}" onclick="openR(${i})">${o?'Fermer la recette':'Voir la recette'}</button>
-${o?`<div class="recipe"><h3>Pour 1 personne</h3><ul class="steps" style="gap:4px">${r.q.map(x=>`<li>${x}</li>`).join('')}</ul><div class="soft">Protéines ${r.m[0]} g, glucides ${r.m[1]} g, lipides ${r.m[2]} g</div><h3>Préparation</h3><ol class="steps">${r.et.map(x=>`<li>${x}</li>`).join('')}</ol><button class="main" onclick="eat(${i})">Ajouter ${r.k} kcal à ma journée</button></div>`:''}</article>`}).join('')}</section>`;
+${o?`<div class="recipe"><h3>Pour 1 personne</h3><div class="soft">Préparation ${X[r.n][0]} min · cuisson ${X[r.n][1]} min</div><ul class="steps" style="gap:4px">${r.q.map(x=>`<li>${x}</li>`).join('')}</ul><div class="soft">Protéines ${r.m[0]} g, glucides ${r.m[1]} g, lipides ${r.m[2]} g</div><h3>Préparation</h3><ol class="steps">${r.et.map(x=>`<li>${x}</li>`).join('')}</ol><p><b>Astuce :</b> ${X[r.n][2]}</p><button class="main" onclick="eat(${i})">Ajouter ${r.k} kcal à ma journée</button></div>`:''}</article>`}).join('')}</section>`;
 }
+function canon(raw){const A={oeuf:'œufs',oeufs:'œufs','œuf':'œufs'};if(A[raw])return A[raw];const all=[...new Set([...R.flatMap(r=>r.ing),...S.fridge])];return all.find(x=>x===raw||x===raw.replace(/s$/,'')||x+'s'===raw)||raw}
+function addIng(e){e.preventDefault();const v=canon($('newi').value.trim().toLowerCase());if(!v)return;if(!S.fridge.includes(v))S.fridge.push(v);save();keep()}
 function keep(){const y=scrollY;draw();scrollTo(0,y)}
 function tog(x){S.fridge=S.fridge.includes(x)?S.fridge.filter(y=>y!=x):[...S.fridge,x];save();keep()}
 function clearFridge(){const b=S.fridge;S.fridge=[];save();keep();toast('Sélection effacée',()=>{S.fridge=b;save()})}
